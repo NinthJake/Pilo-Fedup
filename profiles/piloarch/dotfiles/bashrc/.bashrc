@@ -28,9 +28,6 @@ fi
 # opencode
 [[ ":$PATH:" != *":/home/pilo/.opencode/bin:"* ]] && PATH="/home/pilo/.opencode/bin:$PATH"
 
-# added by fedup init
-[[ ":$PATH:" != *":/home/pilo/fedup-v0.1.0-linux-x86_64:"* ]] && PATH="/home/pilo/fedup-v0.1.0-linux-x86_64:$PATH"
-
 # added by fedup (npm global)
 [[ ":$PATH:" != *":$HOME/.npm-global/bin:"* ]] && PATH="$HOME/.npm-global/bin:$PATH"
 
