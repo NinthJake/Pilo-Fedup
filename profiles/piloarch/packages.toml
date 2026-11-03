@@ -65,6 +65,7 @@ install = [
     # scheme without pulling in plasma-workspace.
     "extra/plasma-integration",
     "kitty",
+    "imagemagick",
 ]
 
 [flatpak]
