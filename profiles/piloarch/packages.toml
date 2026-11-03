@@ -64,6 +64,7 @@ install = [
     # package does not pull it in. The bar's kwriteconfig6 fallback applies the
     # scheme without pulling in plasma-workspace.
     "extra/plasma-integration",
+    "kitty",
 ]
 
 [flatpak]
