@@ -70,5 +70,6 @@ install = [
 
 [flatpak]
 install = [
+    "com.bitwarden.desktop",
     "dev.vencord.Vesktop"
 ]
