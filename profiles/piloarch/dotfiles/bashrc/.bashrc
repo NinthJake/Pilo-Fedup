@@ -18,6 +18,8 @@ if [ -f /etc/bashrc ]; then
     . /etc/bashrc
 fi
 
+# 1.5 Autocompletions
+source ~/.local/share/bash-completion/completions/herdr
 
 # ===== 2. PATH =============================================================
 
