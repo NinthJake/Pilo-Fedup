@@ -103,6 +103,9 @@ if lf_ok then
         decoration = lf.decoration,
         animations = lf.animations,
     })
+    for _, curve in ipairs(lf.curve_list or {}) do
+        hl.curve(curve.name, curve)
+    end
     for _, anim in ipairs(lf.animation_list or {}) do
         hl.animation(anim)
     end

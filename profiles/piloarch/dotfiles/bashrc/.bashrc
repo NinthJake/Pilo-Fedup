@@ -106,6 +106,9 @@ alias cls='clear'
 # Modern ls replacement (also used by the cd function below)
 alias ls='eza --icons -Ah --group-directories-first'
 
+# Check if GPU is unlocked
+alias gpu='journalctl -k -b | grep gpu_unlock'
+
 # ===== 7. FUNCTIONS ========================================================
 
 # --- Navigation ------------------------------------------------------------
@@ -119,18 +122,98 @@ cd() {
 	fi
 }
 
-# Fuzzy directory jump. Searches under the current dir (maxdepth 6, skipping
-# noise like .git/node_modules/.venv/.cache/.local); ctrl-r reloads a deeper
-# unfiltered search. Aborting with esc/ctrl-c leaves you where you are.
+# Filesystem types treated as a "drive" worth searching. Pseudo filesystems
+# (proc, sysfs, tmpfs, overlay, squashfs, fuse portals, ...) are ignored.
+_cdf_fstypes='ext2|ext3|ext4|xfs|btrfs|f2fs|vfat|exfat|ntfs|ntfs3|fuseblk|zfs|jfs|reiserfs|hfsplus|apfs|nfs|nfs4|cifs|smb3'
+
+# Default search roots: the root filesystem plus every mounted drive, i.e.
+# /mnt/*, /media/*, /run/media/$USER/* and anything else on a real device
+# (so $HOME is covered through /). Scans use `find -xdev`, so each root stops
+# at its own filesystem: / won't wander into /proc, /sys or re-list the
+# contents of /mnt/HDD, which is scanned as its own root instead.
+_cdf_roots() {
+	local -a found
+	local target fstype
+	if command -v findmnt >/dev/null 2>&1; then
+		while read -r target fstype; do
+			case $target in
+			/proc | /sys | /dev | /run | /boot | /boot/* | /tmp | /snap) continue ;;
+			esac
+			[[ $fstype =~ ^($_cdf_fstypes)$ ]] && found+=("$target")
+		done < <(findmnt -rn -o TARGET,FSTYPE 2>/dev/null)
+	else
+		# No findmnt: fall back to / plus the usual drive mountpoints
+		found=(/ /mnt/*/ /media/*/)
+	fi
+	# $HOME is covered by a scan of /; add it only if / isn't in the list
+	((${#found[@]})) || found=("$HOME")
+	printf '%s\n' "${found[@]}" | grep -qx / || found+=("$HOME")
+	printf '%s\n' "${found[@]}" | sort -u
+}
+
+# Directory names cdf never descends into (noise / not useful to cd into)
+_cdf_skip=(.git node_modules .venv venv __pycache__ .cache site-packages
+	.wine compatdata .local .cursor dist-info)
+
+# Prints a `find` command line for the given depth and roots. Used for the
+# initial scan and for fzf's ctrl-r reload (which runs in a fresh shell, so it
+# needs a literal command rather than a shell function). Pass --xdev after the
+# depth to keep each root on its own filesystem.
+_cdf_find_cmd() {
+	local depth=$1 xdev="" root name cmd="find"
+	shift
+	if [[ ${1:-} == --xdev ]]; then
+		xdev=" -xdev"
+		shift
+	fi
+	for root in "$@"; do cmd+=" $(printf '%q' "$root")"; done
+	cmd+=" -maxdepth $depth$xdev \\( "
+	local sep=""
+	for name in "${_cdf_skip[@]}"; do
+		cmd+="${sep}-name $(printf '%q' "$name")"
+		sep=" -o "
+	done
+	cmd+=" \\) -prune -o -type d -print 2>/dev/null"
+	printf '%s\n' "$cmd"
+}
+
+# Fuzzy directory jump (searches everything by default: $HOME and every drive).
+#   cdf              search / and every mounted drive
+#   cdf .            search only under the current dir
+#   cdf ~/Downloads  search under a given path
+#   cdf ~ /mnt/HDD   search several roots at once
+# Scans go 6 levels deep and skip noise dirs (.git/node_modules/.venv/.cache/
+# .local/...); ctrl-r reloads a deeper (8 level) scan of the same roots.
+# Aborting with esc/ctrl-c leaves you where you are.
 cdf() {
-	local dir
-	dir=$(find . -maxdepth 6 \( -name .git -o -name node_modules -o -name .venv -o -name venv \
-		-o -name __pycache__ -o -name .cache -o -name site-packages -o -name .wine \
-		-o -name compatdata -o -name .local -o -name .cursor -o -name dist-info \) \
-		-prune -o -type d -print 2>/dev/null \
-		| fzf --border --reverse --height=40% --prompt 'cd> ' \
-			--preview 'eza --icons -A --color=always {} 2>/dev/null' \
-			--bind "ctrl-r:reload(find . -maxdepth 8 -type d 2>/dev/null)")
+	local -a roots
+	local xdev=""
+	case "${1:-}" in
+	'' | -a | --all | all)
+		mapfile -t roots < <(_cdf_roots)
+		xdev="--xdev"
+		;;
+	.) roots=(.) ;;
+	-h | --help)
+		printf 'usage: cdf [PATH...]\n  no arguments: search / and every mounted drive\n'
+		return 0
+		;;
+	*) roots=("$@") ;;
+	esac
+
+	if ((${#roots[@]} == 0)); then
+		printf 'cdf: no search roots found\n' >&2
+		return 1
+	fi
+
+	local shallow deep dir
+	shallow=$(_cdf_find_cmd 6 $xdev "${roots[@]}")
+	deep=$(_cdf_find_cmd 8 $xdev "${roots[@]}")
+
+	dir=$(eval "$shallow" | fzf --border --reverse --height=40% --prompt 'cd> ' \
+		--header "roots: ${roots[*]}" \
+		--preview 'eza --icons -A --color=always {} 2>/dev/null' \
+		--bind "ctrl-r:reload($deep)")
 
 	# fzf exits non-zero on abort, or prints nothing if the list was empty
 	[ -n "$dir" ] && cd "$dir"
