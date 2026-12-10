@@ -102,6 +102,7 @@ fi
 alias ping='ping -c 10'
 alias less='less -R'
 alias cls='clear'
+alias reload='source ~/.bashrc'
 
 # Modern ls replacement (also used by the cd function below)
 alias ls='eza --icons -Ah --group-directories-first'
@@ -407,3 +408,5 @@ eval "$(zoxide init bash)"
 # bash prints an error on every new shell.
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 [ -f "$HOME/.local/share/../bin/env" ] && . "$HOME/.local/share/../bin/env"
+
+export PATH="$PATH:/home/pilo/worldbanc/private/bin"

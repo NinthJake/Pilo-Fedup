@@ -66,6 +66,7 @@ install = [
     "extra/plasma-integration",
     "kitty",
     "imagemagick",
+    "clang",
 ]
 
 [flatpak]
