@@ -67,6 +67,7 @@ install = [
     "kitty",
     "imagemagick",
     "clang",
+    "lld",
 ]
 
 [flatpak]
