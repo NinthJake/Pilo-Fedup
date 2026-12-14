@@ -26,8 +26,14 @@ install = [
     "hyprpaper",
     "hyprpolkitagent",
 
-    # Desktop shell.
-    "quickshell",              # runtime for the pilo bar (qs -c pilo)
+    # Desktop shell — the pilo bar is a Rust binary built from ~/pilobar by
+    # the shared post hook. These are its build deps: rustup for cargo/rustc,
+    # pkgconf + dbus + libxkbcommon for the dbus/xkb crates, gcc as linker.
+    "rustup",
+    "pkgconf",
+    "dbus",
+    "libxkbcommon",
+    "gcc",
     "matugen",                 # theme generator (available, not wired into the config)
     "cliphist",                # clipboard history store (wl-paste watchers in hyprland.lua)
 

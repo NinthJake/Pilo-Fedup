@@ -7,10 +7,11 @@
 
 [git]
 repos = [
-    # pilo bar — Quickshell bar for Hyprland, launched by hyprland.lua as
-    # `qs -c pilo`. It replaces waybar (not installed) and also provides the
-    # app launcher (SUPER tap / SUPER+Space), the calendar, network and sound
-    # panels, and its own notification daemon/toasts. Cloned to
-    # ~/.config/quickshell/pilo (branch main).
-    { url = "https://github.com/NinthJake/PiloBar.git", path = "~/.config/quickshell/pilo", branch = "main", pull = false },
+    # pilo bar — Rust bar for Hyprland, launched by hyprland.lua as
+    # `~/.local/bin/pilo`. It replaces waybar (not installed) and also provides
+    # the app launcher (SUPER tap / SUPER+Space), the calendar, network and
+    # sound panels, its notification daemon and the wallpaper engine. Cloned to
+    # ~/pilobar (branch main); the global post hook builds it with cargo and
+    # links the binary into ~/.local/bin.
+    { url = "https://github.com/NinthJake/PiloBar.git", path = "~/pilobar", branch = "main", pull = false },
 ]

@@ -26,8 +26,11 @@ install = [
     "ydotool",
     "zoxide",
 
-    # Desktop shell — the pilo bar (Quickshell) replaced pibble, waybar and wofi.
-    "quickshell",            # runs the bar (qs -c pilo)
+    # Desktop shell — the pilo bar is a Rust binary built from ~/pilobar by
+    # the shared post hook (cargo, rustup, gcc above; pkgconf-pkg-config
+    # below). These are the remaining build deps for its dbus/xkb crates.
+    "dbus-devel",
+    "libxkbcommon-devel",
     "matugen",               # theme generator (available, not wired into the config)
     "cliphist",              # clipboard history (wl-paste watchers in hyprland.lua)
     "ffmpeg", "firefox",     # media / browser

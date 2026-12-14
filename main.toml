@@ -38,6 +38,11 @@ pre = [
     { cmd = "curl -fL https://github.com/mylinuxforwork/wallpaper/archive/refs/heads/main.zip -o /tmp/mlfw-wallpapers.zip && mkdir -p ~/Pictures/Wallpapers/MLFW && unzip -q -j -o /tmp/mlfw-wallpapers.zip 'wallpaper-main/*.jpg' 'wallpaper-main/*.jpeg' 'wallpaper-main/*.png' -d ~/Pictures/Wallpapers/MLFW && rm -f /tmp/mlfw-wallpapers.zip", once = true, unless = "test -f ~/Pictures/Wallpapers/MLFW/Nocturne-of-Steel-and-Glass.png" },
 ]
 post = [
+    # Build the Rust pilo bar from the cloned source and link it where
+    # hyprland.lua starts it (~/.local/bin/pilo). Runs post-modules so cargo
+    # and the build deps declared in each profile are installed first; the
+    # repo itself is cloned by the profile's git.toml.
+    { cmd = 'if ! cargo --version >/dev/null 2>&1; then rustup default stable; fi && cargo build --release --manifest-path "$HOME/pilobar/Cargo.toml" --target-dir "$HOME/.cache/pilo/target" && mkdir -p "$HOME/.local/bin" && ln -sfn "$HOME/.cache/pilo/target/release/pilo" "$HOME/.local/bin/pilo"', unless = "test -x ~/.local/bin/pilo" },
     # Install HyprMod (GTK4/libadwaita settings app for Hyprland) if missing.
     # Runs post-modules so the Fedora build deps added to
     # profiles/fedora/packages.toml (cairo-devel, gobject-introspection-devel,

@@ -1,9 +1,10 @@
 [git]
 repos = [
-    # pilo bar — Quickshell bar for Hyprland, launched from hyprland.lua with
-    # `qs -c pilo`. Cloned to ~/.config/quickshell/pilo (branch main) at a fresh
-    # install when the path is missing; pull = false so a sync never updates the
-    # working copy out from under the running bar. Set pull = true to have fedup
-    # keep it up to date.
-    { url = "https://github.com/NinthJake/PiloBar.git", path = "~/.config/quickshell/pilo", branch = "main", pull = false },
+    # pilo bar — Rust bar for Hyprland, launched from hyprland.lua as
+    # `~/.local/bin/pilo`. Cloned to ~/pilobar (branch main) at a fresh install
+    # when the path is missing; the global post hook builds it with cargo and
+    # links the binary into ~/.local/bin. pull = false so a sync never updates
+    # the working copy out from under the running bar. Set pull = true to have
+    # fedup keep it up to date.
+    { url = "https://github.com/NinthJake/PiloBar.git", path = "~/pilobar", branch = "main", pull = false },
 ]
