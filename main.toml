@@ -50,5 +50,16 @@ post = [
     # when neither uv nor pipx is available, and hooks run unattended. PATH
     # covers uv's ~/.local/bin install and the `hyprmod --install` step.
     { cmd = "export PATH=\"$HOME/.local/bin:$PATH\"; { command -v uv >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | sh; } && curl -LsSf https://raw.githubusercontent.com/BlueManCZ/hyprmod/main/install.sh | sh", unless = "test -x ~/.local/bin/hyprmod" },
+    # Install hyq (niri-style scrolling terminal multiplexer) if missing. The
+    # repo is cloned to ~/hyq by git.toml; this builds the pinned Rust 1.100.0
+    # toolchain from rust-toolchain.toml and runs `make install` (needs clang
+    # + lld, added to both profiles). Runs post-modules so rustup/clang/lld
+    # are already installed.
+    { cmd = "rustup toolchain install 1.100.0 --profile minimal --component clippy --component rustfmt && export PATH=\"$(dirname \"$(rustup which --toolchain 1.100.0 cargo)\"):$PATH\" && make -C \"$HOME/hyq\" install", unless = "test -x ~/.local/bin/hyq" },
+    # Install Xidian (linked notes vault + MCP memory) if missing. The repo is
+    # cloned to ~/Xidian by git.toml; `make install` builds the native AOT
+    # binary with the .NET 10 SDK (clang, added to both profiles), installs
+    # xidian/xidian-open and the MCP user service unit (left disabled).
+    { cmd = "make -C \"$HOME/Xidian\" install", unless = "test -x ~/.local/bin/xidian" },
     "echo 'Done!'",
 ]

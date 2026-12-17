@@ -37,7 +37,7 @@ install = [
     "matugen",                 # theme generator (available, not wired into the config)
     "cliphist",                # clipboard history store (wl-paste watchers in hyprland.lua)
 
-    # Terminal used by the Hyprland keybind (SUPER+Return).
+    # Fallback terminal (SUPER+Return now runs hyq); also used by xidian-open.
     "foot",
     "ttf-firacode-nerd",       # the font foot.ini asks for
 
@@ -74,6 +74,8 @@ install = [
     "imagemagick",
     "clang",
     "lld",
+    "make",                   # hyq + Xidian `make install` hooks
+    "dotnet-sdk",             # Xidian native AOT build (needs clang too)
     "gamescope",
 ]
 

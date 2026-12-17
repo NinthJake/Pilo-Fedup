@@ -9,4 +9,14 @@
 # =============================================================================
 
 [git]
-repos = []
+repos = [
+    # hyq — niri-style scrolling terminal multiplexer (Rust/GPUI). Cloned to
+    # ~/hyq on a fresh install; the shared post hook builds and installs it
+    # into ~/.local/bin/hyq when the binary is missing.
+    { url = "https://codeberg.org/pmp/hyq", path = "~/hyq" },
+
+    # Xidian — linked-notes vault with a terminal editor, queries and MCP
+    # memory. Cloned to ~/Xidian on a fresh install; the shared post hook
+    # builds and installs it into ~/.local/bin/xidian when the binary is missing.
+    { url = "https://codeberg.org/pmp/Xidian", path = "~/Xidian" },
+]

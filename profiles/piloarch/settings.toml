@@ -1,0 +1,9 @@
+# =============================================================================
+# piloarch — the Arch desktop (hostname PiloArch)
+# =============================================================================
+# Keeps the base main.toml's auto_prune = false for an un-profiled machine safe,
+# while this profile gets declarative pruning like the Fedora one.
+# =============================================================================
+
+[settings]
+auto_prune = true

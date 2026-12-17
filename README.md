@@ -22,7 +22,7 @@ machine under `profiles/`:
 ├── profiles.toml             # [profiles.hosts]: hostname → profile map
 ├── dotfiles/                 # shared dotfiles (hypr, foot, matugen, bashrc/…)
 └── profiles/
-    ├── fedora/               # Pilo-Nobara: dnf lists, Hyprland COPR, starship, zsh
+    ├── fedora/               # Pilo-Nobara: dnf lists, Hyprland COPR, starship
     └── piloarch/             # PiloArch: paru lists, oh-my-posh bashrc
 ```
 
@@ -32,8 +32,8 @@ Activation is automatic — `profiles.toml` maps each hostname to its profile
 (writes the gitignored `profile.local.toml`).
 
 Safety: `auto_prune` is **off** in the shared `main.toml` and turned on inside
-`profiles/fedora/` only, so a machine with no active profile does a no-op sync
-instead of pruning every tracked package.
+each profile (`profiles/fedora/` and `profiles/piloarch/`), so a machine with no
+active profile does a no-op sync instead of pruning every tracked package.
 
 `dotfiles/hypr/` is shared by both machines and holds the default (pilo bar /
 Arch) Hyprland config — no pibble, waybar or wofi. Only the shell config still

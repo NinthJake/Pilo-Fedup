@@ -45,6 +45,14 @@ install = [
     "libadwaita",
     "pkgconf-pkg-config",
     "python3-devel",
+
+    # hyq + Xidian build toolchain — hyq links with clang/lld and builds its
+    # pinned Rust toolchain via rustup (already in hyprland.toml); Xidian's
+    # native AOT build needs the .NET 10 SDK and clang; both use make install.
+    "clang",
+    "lld",
+    "make",
+    "dotnet-sdk-10.0",
 ]
 
 [flatpak]

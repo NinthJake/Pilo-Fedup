@@ -18,7 +18,7 @@ end
 ---- MY PROGRAMS ----
 ---------------------
 
-local terminal    = "foot"
+local terminal    = "~/.local/bin/hyq"
 -- Launcher is the pilo Quickshell bar's app launcher (opens on the focused
 -- screen). Was `wofi --show drun`.
 local menu        = "~/.local/bin/pilo toggle launcher"
@@ -265,7 +265,7 @@ hl.window_rule({
     -- top, e.g. games): terminal, browser, RuneLite, Steam games, gamescope.
     -- Adjust the class list to match `hyprctl clients` on this machine.
     name  = "no-compositor-opacity",
-    match = { class = "^(foot|brave-origin-nightly|net-runelite.*|steam_app_.*|gamescope)$" },
+    match = { class = "^(foot|hyq|brave-origin-nightly|net-runelite.*|steam_app_.*|gamescope)$" },
 
     opacity = "1.0 override 1.0 override 1.0 override",
 })

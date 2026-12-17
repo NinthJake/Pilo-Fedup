@@ -33,7 +33,7 @@ install = [
     "qt6-qtwayland",           # Qt apps on Wayland
 
     # Tools used by the keybinds
-    "foot",                    # terminal (SUPER+Return)
+    "foot",                    # fallback terminal (SUPER+Return now runs hyq)
     "wl-clipboard",            # wl-copy/wl-paste (screenshot binds, cliphist)
     "brightnessctl",           # screen brightness keys
     "playerctl",               # media keys
@@ -56,8 +56,6 @@ symlinks = [
     { target = "~/.config/fedup/dotfiles/hypr", link = "~/.config/hypr" },
     { target = "~/.config/fedup/dotfiles/eza", link = "~/.config/eza" },
     { target = "~/.config/fedup/dotfiles/foot", link = "~/.config/foot" },
-    { target = "~/.config/fedup/dotfiles/zsh/.zshrc", link = "~/.zshrc" },
-    { target = "~/.config/fedup/dotfiles/zsh/.p10k.zsh", link = "~/.p10k.zsh" },
 ]
 
 # NOTE: power profiles are already handled by tuned-ppd (Fedora's default,
