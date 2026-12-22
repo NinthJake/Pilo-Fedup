@@ -80,6 +80,7 @@ install = [
     "noto-fonts-emoji",
     "discord",
     "gamemode",
+    "lib32-gamemode",
 ]
 
 [flatpak]
