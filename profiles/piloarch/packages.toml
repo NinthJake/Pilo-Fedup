@@ -78,6 +78,7 @@ install = [
     "dotnet-sdk",             # Xidian native AOT build (needs clang too)
     "gamescope",
     "noto-fonts-emoji",
+    "discord",
 ]
 
 [flatpak]
