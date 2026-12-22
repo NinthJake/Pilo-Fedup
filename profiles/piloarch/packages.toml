@@ -79,6 +79,7 @@ install = [
     "gamescope",
     "noto-fonts-emoji",
     "discord",
+    "gamemode",
 ]
 
 [flatpak]
