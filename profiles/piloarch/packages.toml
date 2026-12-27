@@ -81,6 +81,7 @@ install = [
     "discord",
     "gamemode",
     "lib32-gamemode",
+    "proton-vpn-gtk-app",
 ]
 
 [flatpak]

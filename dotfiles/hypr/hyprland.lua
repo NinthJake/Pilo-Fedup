@@ -160,6 +160,7 @@ hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd(menu), { release = true })
 -- pilo app launcher (clock, apps, wallpapers) — SUPER+Space.
 -- The pilo bar's own launcher, same as the SUPER-tap bind above.
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd("~/.local/bin/pilo toggle workspaces"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/.local/bin/pilo wallpaper picker"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
