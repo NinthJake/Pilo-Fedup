@@ -83,6 +83,7 @@ install = [
     "lib32-gamemode",
     "proton-vpn-gtk-app",
     "proton-vpn-cli",
+    "systemd",
 ]
 
 [flatpak]
