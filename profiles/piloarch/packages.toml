@@ -84,6 +84,7 @@ install = [
     "proton-vpn-gtk-app",
     "proton-vpn-cli",
     "systemd",
+    "systemd-resolved-public-dns",
 ]
 
 [flatpak]
